@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jelajah Wisata Pesisir</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Lora&display=swap">
+<style>
+:root{--krem:#f9f6ee;--hijau:#153c33;--teks:#4b6256;--garis:#d9dfd2;--sage:#e8ede0;--lime:#e5f2a8cc;--pad:100px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--krem);color:var(--hijau);font:16px/23px Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #d98c3f;outline-offset:2px}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:400}
+h2{font-size:43px;line-height:50px}
+.pad{padding-left:max(var(--pad),calc((100% - 1240px)/2));padding-right:max(var(--pad),calc((100% - 1240px)/2))}
+.kicker{font-size:11px;line-height:16px;font-weight:700;letter-spacing:.12em}
+.sub{color:var(--teks)}
+button{font:700 14px/20px Inter,system-ui,sans-serif;cursor:pointer}
+
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--garis)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700}
+.brand span{background:var(--hijau);color:#e5f2a8;border-radius:30px;padding:5px 9px}
+.outline{border:1px solid #a6b5a8;border-radius:30px;padding:7px 15px;font-size:13px;line-height:19px;font-weight:700}
+
+.hero{display:flex;gap:42px;align-items:center;background:#153c33cc;padding-top:66px;padding-bottom:66px}
+.intro{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.hero .kicker{color:var(--lime)}
+.hero h1{color:#f9f6eecc;font-size:88px;line-height:97px}
+.foto{width:100%;max-width:763px;aspect-ratio:763/509;object-fit:cover;background:#204c40}
+.lead{color:#d1dfcbcc;font-size:19px;line-height:27px;max-width:520px}
+.pill{background:var(--lime);color:#153c33;border-radius:28px;padding:11px 16px;font-size:14px;line-height:20px;font-weight:700}
+.indeks{width:332px;flex:none;background:#204c40cc;border:1px solid #537063cc;border-radius:14px;padding:18px 24px}
+.indeks a{display:flex;align-items:center;gap:12px;padding:9px 0;color:#f9f6eecc;font:22px/25px Lora,Georgia,serif}
+.indeks a+a{border-top:1px solid #537063cc}
+.indeks small{color:var(--lime);font:700 11px Inter,system-ui,sans-serif}
+.indeks i{margin-left:auto;font:14px Inter,system-ui,sans-serif}
+
+#destinasi{padding-top:52px;padding-bottom:52px}
+#destinasi>.kicker,#minat .kicker{color:var(--teks);margin-bottom:9px}
+#destinasi h2,#minat h2{margin-bottom:9px}
+.tools{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+.search{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--garis);border-radius:8px;padding:0 13px;height:46px}
+.search svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--teks);stroke-width:1.8}
+.search input{flex:1;min-width:0;border:0;background:none;font:14px Inter,system-ui,sans-serif;color:var(--hijau)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:12px 15px;border-radius:30px;border:1px solid #a6b5a8;background:var(--krem);color:var(--hijau)}
+.chips button[aria-pressed=true]{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.jumlah{margin:16px 0;font-size:13px;font-weight:700;color:var(--teks)}
+.cards{display:flex;gap:14px}
+.card{flex:1;background:#fff;border:1px solid var(--garis);border-radius:12px;overflow:hidden}
+.card>div{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#d9e8d6;color:#294f3e}
+.card b{font:400 36px/42px Lora,Georgia,serif}
+.card span{font-size:12px;font-weight:700}
+.budaya>div{background:#f6e1c8;color:#694720}
+.eko>div{background:#d5ebe9;color:#24534f}
+.card section{min-height:142px;padding:18px 16px}
+.card h3{font-size:28px;line-height:32px;margin-bottom:7px}
+.card p{font-size:15px;line-height:21px;color:var(--teks)}
+.kosong{padding:24px;border:1px dashed var(--garis);border-radius:12px}
+.h-info{margin:38px 0 12px;font-size:34px!important;line-height:39px!important}
+.tabel{border:1px solid var(--garis);border-radius:10px;overflow:hidden;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;text-align:left}
+th,td{padding:14px 16px;text-align:left}
+thead{background:var(--sage)}
+tbody tr:nth-child(2){background:#f5f7f0}
+
+#minat{display:flex;gap:48px;align-items:flex-start;background:var(--sage);padding-top:52px;padding-bottom:52px}
+#minat>div{flex:1}
+#minat .sub{max-width:460px}
+form{width:700px;max-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;background:#fff;border:1px solid #ccd7c8;border-radius:14px;padding:22px}
+.full{grid-column:1/-1}
+form label{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:19px;font-weight:700;min-width:0}
+form input,form select,form textarea{width:100%;font:14px/20px Inter,system-ui,sans-serif;color:var(--hijau);background:#f8faf5;border:1px solid #ccd7c8;border-radius:7px;padding:11px}
+.aksi{display:flex;flex-wrap:wrap;gap:8px}
+.aksi button{padding:12px;border-radius:26px;border:1px solid #ccd7c8;background:#fff;color:var(--hijau)}
+.aksi .kirim{background:var(--hijau);border-color:var(--hijau);color:#fff;padding:12px 15px}
+.catatan{font-size:12px;line-height:17px;color:var(--teks)}
+#sukses:empty{display:none}
+#sukses{font-weight:700}
+footer{display:flex;justify-content:space-between;gap:8px;background:var(--hijau);color:var(--krem);padding-top:24px;padding-bottom:24px;font-size:15px}
+footer span{font-size:12px;color:#d1dfcb}
+
+/* Tablet (frame 820 px) */
+@media (max-width:1099px){
+  :root{--pad:40px}
+  .hero{padding-top:48px;padding-bottom:48px}
+  .hero h1{font-size:54px;line-height:59px}
+  .lead{font-size:16px;line-height:23px}
+  .indeks{width:240px;padding:18px 16px}
+  .card h3{font-size:22px;line-height:28px}
+  #minat{flex-direction:column;gap:24px}
+  #minat .sub{max-width:460px}
+  form{width:100%}
+}
+
+/* Ponsel (frame 390 px) */
+@media (max-width:599px){
+  :root{--pad:20px}
+  .long{display:none}
+  .hero{flex-direction:column;align-items:stretch;gap:30px;padding-top:34px;padding-bottom:34px}
+  .intro{gap:18px}
+  .hero h1{font-size:48px;line-height:51px}
+  .foto{display:none}
+  .indeks{width:100%}
+  .indeks a{padding:4px 0;font-size:18px}
+  h2{font-size:32px;line-height:38px}
+  #minat h2{line-height:36px}
+  .h-info{font-size:28px!important}
+  .search{flex:none;width:100%}
+  .chips button{font-size:13px;padding:11px 10px}
+  .cards{flex-direction:column;gap:10px}
+  .card>div{padding:5px 16px}
+  .card b{font-size:24px;line-height:32px}
+  .card section{min-height:0;padding:14px 16px}
+  .card h3{font-size:24px}
+  th,td{padding:10px;font-size:12px;line-height:17px}
+  form{grid-template-columns:1fr;padding:14px}
+  footer{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav pad">
+  <div class="brand"><span aria-hidden="true">↗</span>Jelajah Pesisir</div>
+  <a class="outline" href="#minat">Tanya<span class="long"> kunjungan</span> &nbsp;↗</a>
+</header>
+
+<main>
+<section class="hero pad">
+  <div class="intro">
+    <p class="kicker">PANDUAN WISATA &nbsp;/&nbsp; KEPULAUAN RIAU</p>
+    <h1>Jelajah Wisata<br>Pesisir</h1>
+    <img class="foto" src="5db2c2e337ec5.jpg" alt="Pantai berbatu di Bintan">
+    <p class="lead">Pilih pengalaman alam, budaya, dan pesisir di Tanjungpinang dan Bintan.</p>
+    <a class="pill" href="#destinasi">Lihat destinasi &nbsp;↓</a>
+  </div>
+  <nav class="indeks" aria-label="Indeks pengalaman">
+    <p class="kicker">TANJUNGPINANG &amp; BINTAN</p>
+    <a href="#destinasi" data-pilih="Alam"><small>01</small>Alam<i aria-hidden="true">↘</i></a>
+    <a href="#destinasi" data-pilih="Budaya"><small>02</small>Budaya<i aria-hidden="true">↘</i></a>
+    <a href="#destinasi" data-pilih="Ekowisata"><small>03</small>Ekowisata<i aria-hidden="true">↘</i></a>
+  </nav>
+</section>
+
+<section id="destinasi" class="pad">
+  <p class="kicker">01 / EKSPLORASI</p>
+  <h2>Temukan destinasi</h2>
+  <p class="sub">Cari berdasarkan nama atau pilih jenis pengalaman.</p>
+  <div class="tools">
+    <label class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg>
+      <input id="cari" type="search" list="saran" placeholder="Cari destinasi" aria-label="Cari destinasi">
+    </label>
+    <datalist id="saran"><option value="Pantai Trikora"><option value="Pulau Penyengat"><option value="Teluk Bakau"></datalist>
+    <div class="chips" role="group" aria-label="Kategori">
+      <button type="button" data-k="Semua" aria-pressed="true">Semua</button>
+      <button type="button" data-k="Alam" aria-pressed="false">Alam</button>
+      <button type="button" data-k="Budaya" aria-pressed="false">Budaya</button>
+      <button type="button" data-k="Ekowisata" aria-pressed="false">Ekowisata</button>
+    </div>
+  </div>
+  <p id="jumlah" class="jumlah" role="status">3 destinasi</p>
+  <div class="cards">
+    <article class="card item alam" data-k="Alam" data-nama="pantai trikora"><div><b>01</b><span>Alam</span></div><section><h3>Pantai Trikora</h3><p>Kenali pilihan rekreasi alam di kawasan pantai.</p></section></article>
+    <article class="card item budaya" data-k="Budaya" data-nama="pulau penyengat"><div><b>02</b><span>Budaya</span></div><section><h3>Pulau Penyengat</h3><p>Temukan informasi sejarah dan budaya.</p></section></article>
+    <article class="card item eko" data-k="Ekowisata" data-nama="teluk bakau"><div><b>03</b><span>Ekowisata</span></div><section><h3>Teluk Bakau</h3><p>Lihat informasi wisata dan lingkungan pesisir.</p></section></article>
+  </div>
+  <p id="kosong" class="kosong" hidden>Destinasi tidak ditemukan. Coba nama lain atau pilih Semua.</p>
+  <div id="info">
+    <h2 class="h-info">Informasi utama</h2>
+    <div class="tabel">
+      <table>
+        <thead><tr><th>Destinasi</th><th>Kategori</th><th>Informasi utama</th></tr></thead>
+        <tbody>
+          <tr class="item" data-k="Alam" data-nama="pantai trikora"><th scope="row">Pantai Trikora</th><td>Alam</td><td>Aktivitas pantai</td></tr>
+          <tr class="item" data-k="Budaya" data-nama="pulau penyengat"><th scope="row">Pulau Penyengat</th><td>Budaya</td><td>Sejarah dan budaya</td></tr>
+          <tr class="item" data-k="Ekowisata" data-nama="teluk bakau"><th scope="row">Teluk Bakau</th><td>Ekowisata</td><td>Lingkungan pesisir</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="minat" class="pad">
+  <div>
+    <p class="kicker">02 / RENCANAKAN KUNJUNGAN</p>
+    <h2>Tanya tentang kunjungan</h2>
+    <p class="sub">Butuh informasi rute, ingin berkunjung bersama rombongan, atau tertarik bekerja sama? Pilih topik dan tulis pertanyaan Anda.</p>
+  </div>
+  <form id="form">
+    <label>Nama<input id="nama" required placeholder="Nama lengkap" autocomplete="name"></label>
+    <label>Email<input id="email" type="email" required placeholder="nama@contoh.id" autocomplete="email"></label>
+    <label class="full">Topik<select id="topik" required><option value="">Pilih topik</option><option>Informasi rute</option><option>Kunjungan rombongan</option><option>Kerja sama</option></select></label>
+    <label class="full">Pesan<textarea id="pesan" required rows="3" placeholder="Tulis pertanyaan tentang kunjungan Anda"></textarea></label>
+    <div class="full aksi"><button class="kirim">Kirim pertanyaan &nbsp;↗</button><button type="button" id="contoh">Isi contoh</button></div>
+    <p class="full catatan">Purwarupa: gunakan isian contoh untuk mencoba formulir.</p>
+    <p class="full" id="sukses" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="pad"><strong>Jelajah Pesisir</strong><span>Panduan wisata Tanjungpinang &amp; Bintan</span></footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const chips = document.querySelectorAll('.chips button');
+let kategori = 'Semua';
+
+// Tampilkan destinasi yang cocok dengan kategori dan kata pencarian
+function saring() {
+  const kata = $('cari').value.trim().toLowerCase();
+  document.querySelectorAll('.item').forEach((el) => {
+    const cocok = (kategori === 'Semua' || el.dataset.k === kategori) && el.dataset.nama.includes(kata);
+    el.hidden = !cocok;
+  });
+  const jumlah = document.querySelectorAll('.card:not([hidden])').length;
+  $('jumlah').textContent = jumlah + ' destinasi';
+  $('kosong').hidden = jumlah > 0;
+  $('info').hidden = jumlah === 0;
+}
+
+function pilih(nama) {
+  kategori = nama;
+  chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.k === nama));
+  saring();
+}
+
+chips.forEach((c) => c.addEventListener('click', () => pilih(c.dataset.k)));
+document.querySelectorAll('[data-pilih]').forEach((a) =>
+  a.addEventListener('click', () => { $('cari').value = ''; pilih(a.dataset.pilih); }));
+$('cari').addEventListener('input', saring);
+
+$('contoh').addEventListener('click', () => {
+  $('nama').value = 'Pengunjung Contoh';
+  $('email').value = 'nama@contoh.id';
+  $('topik').value = 'Informasi rute';
+  $('pesan').value = 'Bagaimana rute menuju Pantai Trikora?';
+});
+
+// Browser memeriksa isian wajib sebelum event submit dijalankan
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  $('sukses').textContent = 'Terima kasih, formulir sudah lengkap (simulasi, data tidak dikirim).';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
